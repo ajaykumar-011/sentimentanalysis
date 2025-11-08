@@ -1,0 +1,83 @@
+import streamlit as st
+from textblob import TextBlob
+import emoji
+
+# ---- Set Page Config ----
+st.set_page_config(page_title="Text Sentiment Analysis", page_icon="🧠", layout="centered")
+
+# ---- Custom Dark Theme ----
+st.markdown("""
+    <style>
+        body {
+            background-color: #121212;
+            color: #FFFFFF;
+        }
+        .stTextInput > div > div > input {
+            background-color: #1E1E1E;
+            color: white;
+            border: 1px solid #333333;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .positive {
+            background-color: #1abc9c;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .negative {
+            background-color: #e74c3c;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .neutral {
+            background-color: #f1c40f;
+            color: black;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .center {
+            text-align: center;
+        }
+    </style>
+""", unsafe_allow_html=True)
+
+# ---- Title ----
+st.markdown("<h1 class='center'>Text Sentiment Analysis</h1>", unsafe_allow_html=True)
+st.markdown("<p class='center'>😊😞 Detect emotions from your text instantly!</p>", unsafe_allow_html=True)
+
+# ---- Input ----
+user_input = st.text_input("", placeholder="Type your sentence here...")
+
+# ---- Process ----
+if user_input:
+    blob = TextBlob(user_input)
+    polarity = blob.sentiment.polarity
+
+    if polarity > 0:
+        sentiment = "Positive"
+        emoji_icon = "😊"
+        color_class = "positive"
+        tag_text = "Good"
+    elif polarity < 0:
+        sentiment = "Negative"
+        emoji_icon = "😞"
+        color_class = "negative"
+        tag_text = "Bad"
+    else:
+        sentiment = "Neutral"
+        emoji_icon = "😐"
+        color_class = "neutral"
+        tag_text = "Neutral"
+
+    # ---- Output ----
+    st.markdown(f"<h1 class='center'>{emoji_icon}</h1>", unsafe_allow_html=True)
+    st.markdown(f"<div class='center {color_class}'>{tag_text}</div>", unsafe_allow_html=True)
+    st.markdown(f"<h3 class='center'>Sentiment : {sentiment}</h3>", unsafe_allow_html=True)
